@@ -1,0 +1,44 @@
+{
+  "id": "/?mode=admin",
+  "name": "Panel Admin Surat Desa Tegalsari",
+  "short_name": "Admin Tegalsari",
+  "description": "Aplikasi Eksekutif Pelayanan Administrasi & TTE Pemerintah Desa Tegalsari, Kab. Banyuwangi.",
+  "start_url": "./index.html?mode=admin",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#0f172a",
+  "theme_color": "#1e3a8a",
+  "lang": "id-ID",
+  "categories": ["government", "productivity", "utilities"],
+  "icons": [
+    {
+      "src": "img/logo-desa.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "img/logo-desa.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Buat Surat Baru",
+      "short_name": "Buat Surat",
+      "description": "Buka Studio Pembuatan Surat Baru",
+      "url": "./index.html?mode=admin&tab=buat-surat",
+      "icons": [{ "src": "img/logo-desa.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "Antrean Permohonan Warga",
+      "short_name": "Antrean Warga",
+      "description": "Periksa pengajuan surat daring warga",
+      "url": "./index.html?mode=admin&tab=mandiri",
+      "icons": [{ "src": "img/logo-desa.png", "sizes": "192x192" }]
+    }
+  ]
+}
