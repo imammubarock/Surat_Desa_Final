@@ -1,0 +1,1815 @@
+/**
+ * ============================================================================
+ * SISTEM PELAYANAN SURAT DESA TEGALSARI
+ * Theme: "GovTech Crystal Glass" — Modern, Ergonomic & Fully Responsive
+ * Dirancang untuk kenyamanan mata (WCAG AAA Contrast), estetika Frosted Glass
+ * kelas atas, dan stabilitas tata letak di PC, Laptop, Tablet & Smartphone.
+ * ============================================================================
+ */
+
+:root {
+  --font-main: 'Plus Jakarta Sans', 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  /* Palet Warna Utama — Dynamic 16-Million Color Theme Engine (Per-User) */
+  --text-primary: #0f172a;     /* Deep Slate Navy */
+  --text-secondary: #334155;   /* Slate 700 */
+  --text-muted: #64748b;       /* Muted Slate Blue */
+  --accent-primary: #0066ff;   /* User Personal Accent Color (Default Figma Electric Blue) */
+  --accent-hover: #0052cc;     /* Darker Hover Shade */
+  --accent-rgb: 0, 102, 255;   /* RGB channels for dynamic alpha shadows/glows */
+  --accent-emerald: #10b981;   /* Trend Emerald Green */
+  --accent-cyan: #0284c7;      /* Sky Blue 600 */
+  --accent-amber: #f59e0b;     /* Amber 500 */
+
+  /* Variabel Latar & Sidebar Dinamis (Otomatis menyesuaikan 16 Juta Warna Pilihan User) */
+  --theme-bg-base: #cbe3fa;
+  --theme-mesh-1: rgba(154, 206, 252, 0.85);
+  --theme-mesh-2: rgba(224, 241, 255, 0.92);
+  --theme-mesh-3: rgba(234, 245, 255, 0.82);
+  --theme-mesh-4: rgba(182, 219, 252, 0.85);
+  --theme-grad-start: #bad8f7;
+  --theme-grad-mid: #d4e9fc;
+  --theme-grad-end: #e5f2fe;
+  --theme-sidebar-1: rgba(214, 235, 253, 0.86);
+  --theme-sidebar-2: rgba(226, 241, 254, 0.82);
+
+  /* Permukaan Ice-Blue Frosted Glassmorphism */
+  --glass-bg: rgba(244, 249, 255, 0.82);
+  --glass-bg-strong: rgba(250, 253, 255, 0.90);
+  --glass-bg-subtle: rgba(232, 243, 254, 0.72);
+  --glass-border: rgba(255, 255, 255, 0.92);
+  --glass-border-subtle: rgba(208, 227, 248, 0.75);
+  --glass-shadow: 0 12px 32px -8px rgba(var(--accent-rgb), 0.08), 0 4px 12px -2px rgba(var(--accent-rgb), 0.03);
+  --glass-shadow-hover: 0 18px 38px -8px rgba(var(--accent-rgb), 0.16), 0 6px 16px -4px rgba(var(--accent-rgb), 0.06);
+}
+
+/* 1. Reset & Latar Belakang Pastel Airy Mesh Dinamis (Menyesuaikan 16 Juta Warna User) */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  font-family: var(--font-main) !important;
+  background-color: var(--theme-bg-base) !important;
+  background-image:
+    radial-gradient(at 4% 8%, var(--theme-mesh-1) 0px, transparent 48%),
+    radial-gradient(at 94% 12%, var(--theme-mesh-2) 0px, transparent 52%),
+    radial-gradient(at 50% 45%, var(--theme-mesh-3) 0px, transparent 62%),
+    radial-gradient(at 88% 92%, var(--theme-mesh-4) 0px, transparent 50%),
+    linear-gradient(135deg, var(--theme-grad-start) 0%, var(--theme-grad-mid) 46%, var(--theme-grad-end) 100%) !important;
+  background-attachment: fixed !important;
+  background-size: cover !important;
+  color: var(--text-primary) !important;
+  min-height: 100vh;
+  margin: 0;
+  padding: 0;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition: background-color 0.35s ease;
+}
+
+/* Proteksi Anti-Overflow Teks (Tanpa Memotong Kata Secara Vertikal) */
+h1, h2, h3, h4, h5, h6, p {
+  overflow-wrap: break-word;
+  word-break: normal;
+}
+
+/* Hapus Pseudo-Element Clearfix Bawaan AdminLTE agar Flexbox Header Rata Kiri-Kanan Sempurna */
+.card-header::after,
+.card-body::after,
+.card-footer::after,
+.modal-header::after,
+.modal-footer::after,
+.navbar::after {
+  display: none !important;
+  content: none !important;
+}
+
+/* 2. AdminLTE Content Wrapper & Layout */
+.wrapper {
+  background: transparent !important;
+}
+
+.content-wrapper {
+  background: transparent !important;
+  padding: 20px 24px 36px 24px !important;
+}
+
+/* 3. Top Navbar Admin (Floating Pill Search Bar Style ala Figma) */
+.main-header.navbar {
+  background: rgba(255, 255, 255, 0.88) !important;
+  backdrop-filter: blur(24px) saturate(180%) !important;
+  -webkit-backdrop-filter: blur(24px) saturate(180%) !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.92) !important;
+  box-shadow: 0 8px 24px -6px rgba(14, 86, 168, 0.06) !important;
+  min-height: 62px;
+  padding: 0.55rem 1.5rem !important;
+}
+
+.main-header .nav-link {
+  color: var(--text-primary) !important;
+  font-weight: 600 !important;
+  border-radius: 12px;
+  transition: all 0.2s ease;
+}
+
+.main-header .nav-link:hover {
+  color: var(--accent-primary) !important;
+  background: rgba(0, 102, 255, 0.07);
+}
+
+/* 4. Sidebar Admin (Figma Soft Glass Navigation + White Pill Active State) */
+.main-sidebar {
+  background: linear-gradient(180deg, var(--theme-sidebar-1) 0%, var(--theme-sidebar-2) 100%) !important;
+  backdrop-filter: blur(28px) saturate(190%) !important;
+  -webkit-backdrop-filter: blur(28px) saturate(190%) !important;
+  border-right: 1px solid rgba(255, 255, 255, 0.85) !important;
+  box-shadow: 8px 0 32px -8px rgba(var(--accent-rgb), 0.08) !important;
+}
+
+.brand-link {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.52) 0%, rgba(255, 255, 255, 0.24) 100%) !important;
+  border: none !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.88) !important;
+  border-radius: 0 !important;
+  margin: 0 !important;
+  padding: 0 14px !important;
+  height: 62px !important;
+  min-height: 62px !important;
+  max-height: 62px !important;
+  display: flex !important;
+  align-items: center !important;
+  box-shadow: 0 4px 16px -6px rgba(14, 86, 168, 0.06) !important;
+  transition: background 0.2s ease;
+}
+
+.brand-link:hover {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.75) 0%, rgba(255, 255, 255, 0.42) 100%) !important;
+}
+
+/* Pastikan area scroll sidebar dimulai tepat di bawah brand-link 62px tanpa pernah bertumpuk */
+.layout-fixed .brand-link {
+  width: 250px;
+}
+
+.main-sidebar .sidebar {
+  margin-top: 0 !important;
+  padding-top: 8px !important;
+  height: calc(100vh - 62px) !important;
+}
+
+.layout-fixed.layout-navbar-fixed .wrapper .sidebar {
+  margin-top: 62px !important;
+}
+
+.brand-logo-squircle {
+  background: linear-gradient(145deg, #ffffff 0%, rgba(255, 255, 255, 0.88) 100%) !important;
+  border: 1.5px solid rgba(var(--accent-rgb), 0.26) !important;
+  border-radius: 13px !important;
+  box-shadow: 0 5px 12px -4px rgba(var(--accent-rgb), 0.24), inset 0 1px 2px #ffffff !important;
+}
+
+.brand-verified-badge {
+  position: absolute;
+  bottom: -2px;
+  right: -2px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--accent-primary), var(--accent-hover));
+  color: #ffffff !important;
+  font-size: 7px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1.5px solid #ffffff;
+  box-shadow: 0 2px 4px rgba(var(--accent-rgb), 0.35);
+}
+
+.brand-kicker {
+  font-size: 8.5px !important;
+  font-weight: 800 !important;
+  letter-spacing: 0.9px !important;
+  padding: 1.5px 5px;
+  border-radius: 5px;
+  background: rgba(var(--accent-rgb), 0.13);
+  color: var(--accent-primary) !important;
+  text-transform: uppercase;
+}
+
+.brand-kicker-dot {
+  font-size: 8px !important;
+  color: #94a3b8 !important;
+}
+
+.brand-kicker-sub {
+  font-size: 8.5px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.5px !important;
+  color: #64748b !important;
+  text-transform: uppercase;
+}
+
+.brand-main-title {
+  font-size: 14.5px !important;
+  font-weight: 900 !important;
+  letter-spacing: -0.35px !important;
+  line-height: 1.15 !important;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.brand-title-desa {
+  color: #0f172a !important;
+  font-weight: 900 !important;
+}
+
+.brand-title-accent {
+  background: linear-gradient(135deg, var(--accent-primary) 0%, var(--accent-hover) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: var(--accent-primary) !important;
+  font-weight: 900 !important;
+  filter: drop-shadow(0 1px 1px rgba(var(--accent-rgb), 0.12));
+}
+
+.sidebar-avatar-edit-overlay {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: rgba(15, 23, 42, 0.52);
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.user-panel .image:hover .sidebar-avatar-edit-overlay {
+  opacity: 1;
+}
+
+.sidebar-mini.sidebar-collapse .main-sidebar:not(:hover) .brand-link {
+  padding: 0 6px !important;
+  margin: 0 !important;
+  width: 4.6rem !important;
+  justify-content: center !important;
+}
+
+.sidebar-mini.sidebar-collapse .main-sidebar:not(:hover) .brand-link .brand-text,
+.sidebar-mini.sidebar-collapse .main-sidebar:not(:hover) .sidebar-theme-text {
+  display: none !important;
+}
+
+.sidebar-mini.sidebar-collapse .main-sidebar:not(:hover) #btnSidebarThemePicker {
+  justify-content: center !important;
+  padding: 8px !important;
+}
+
+/* User Panel Card di Sidebar — Rata Kiri-Kanan Sejajar (mx-2 / 8px) dengan Tombol Tema Warna & Search Box */
+.user-panel {
+  border: 1px solid rgba(255, 255, 255, 0.9) !important;
+  background: rgba(255, 255, 255, 0.76) !important;
+  border-radius: 13px !important;
+  padding: 7px 10px !important;
+  margin: 4px 8px 6px 8px !important;
+  box-shadow: 0 4px 12px -3px rgba(14, 86, 168, 0.06) !important;
+}
+
+#sidebarNamaLogin {
+  color: var(--text-primary) !important;
+  font-weight: 700 !important;
+  font-size: 12px !important;
+}
+
+#sidebarRole {
+  color: var(--accent-primary) !important;
+  font-weight: 700 !important;
+  font-size: 8.5px !important;
+}
+
+/* Search Box di Sidebar */
+#macSidebarSearch {
+  background: rgba(255, 255, 255, 0.85) !important;
+  border: 1px solid rgba(255, 255, 255, 0.95) !important;
+  color: var(--text-primary) !important;
+  border-radius: 11px !important;
+  min-height: 33px !important;
+  padding: 4px 10px 4px 30px !important;
+  font-size: 11.5px !important;
+  box-shadow: 0 3px 10px -2px rgba(14, 86, 168, 0.05) !important;
+  transition: all 0.2s ease;
+}
+
+#macSidebarSearch::placeholder {
+  color: var(--text-muted) !important;
+}
+
+#macSidebarSearch:focus {
+  background: #ffffff !important;
+  border-color: var(--accent-primary) !important;
+  box-shadow: 0 0 0 3px rgba(0, 102, 255, 0.14) !important;
+}
+
+/* Item Menu Sidebar (Gaya Figma Rapat, Proporsional & Kartu Putih Mengambang saat Aktif) */
+.nav-sidebar .nav-header {
+  color: #64748b !important;
+  font-size: 9px !important;
+  font-weight: 800 !important;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  padding: 7px 12px 2px 12px !important;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.nav-sidebar .nav-header::after {
+  display: none !important;
+}
+
+.nav-sidebar .nav-link {
+  position: relative;
+  border-radius: 11px !important;
+  padding: 6.5px 11px !important;
+  margin: 1px 6px !important;
+  color: #334155 !important;
+  font-size: 12.5px !important;
+  font-weight: 600 !important;
+  transition: all 0.18s cubic-bezier(0.4, 0, 0.2, 1) !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  border: 1px solid transparent !important;
+}
+
+#nav-surat-parent > span {
+  gap: 8px !important;
+}
+
+.nav-sidebar .nav-link p {
+  margin: 0 !important;
+  color: inherit !important;
+  font-size: 12.5px !important;
+  line-height: 1.25 !important;
+}
+
+.nav-sidebar .nav-link:hover:not(.active) {
+  background: rgba(255, 255, 255, 0.58) !important;
+  color: #0f172a !important;
+  border-color: rgba(255, 255, 255, 0.75) !important;
+}
+
+/* Active Menu = Pure White Floating Pill Card seperti di Desain Figma */
+.nav-sidebar .nav-link.active {
+  background: #ffffff !important;
+  color: #0f172a !important;
+  border-color: rgba(255, 255, 255, 0.98) !important;
+  box-shadow: 0 6px 18px -5px rgba(14, 86, 168, 0.14), 0 2px 5px -1px rgba(15, 23, 42, 0.04) !important;
+  font-weight: 700 !important;
+}
+
+.nav-sidebar .nav-link.active::before {
+  display: none !important;
+}
+
+.nav-sidebar .nav-link.active p,
+.nav-sidebar .nav-link.active span {
+  color: #0f172a !important;
+}
+
+/* Ikon Minimalis Bersih & Rapat di Sidebar (Tanpa Margin Ganda) */
+.nav-sidebar .nav-icon {
+  width: 20px !important;
+  height: 20px !important;
+  min-width: 20px !important;
+  border-radius: 6px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  margin-right: 0 !important;
+  font-size: 13px !important;
+  background: transparent !important;
+  color: #334155 !important;
+  box-shadow: none !important;
+  transition: transform 0.2s ease, color 0.2s ease;
+}
+
+.nav-sidebar .nav-link:hover .nav-icon {
+  transform: scale(1.06);
+  color: var(--accent-primary) !important;
+}
+
+.nav-sidebar .nav-link.active .nav-icon {
+  background: transparent !important;
+  color: var(--accent-primary) !important;
+  box-shadow: none !important;
+}
+
+/* Cabang Submenu Treeview dengan Garis Konektor Halus & Rapat ala Figma */
+.nav-treeview {
+  background: transparent !important;
+  border-radius: 0 !important;
+  margin: 1px 0 3px 21px !important;
+  padding: 1px 0 1px 10px !important;
+  border: none !important;
+  border-left: 1.5px solid rgba(148, 163, 184, 0.42) !important;
+}
+
+.nav-treeview > .nav-item {
+  position: relative;
+}
+
+.nav-treeview > .nav-item::before {
+  content: "";
+  position: absolute;
+  left: -10px;
+  top: 50%;
+  width: 8px;
+  height: 1.5px;
+  background: rgba(148, 163, 184, 0.42);
+}
+
+.nav-treeview .nav-link {
+  padding: 5.5px 10px !important;
+  margin: 1px 6px 1px 0 !important;
+  border-radius: 9px !important;
+  color: #64748b !important;
+  font-size: 11.5px !important;
+  font-weight: 600 !important;
+}
+
+.nav-treeview .nav-link p {
+  font-size: 11.5px !important;
+}
+
+.nav-treeview .nav-link.active {
+  background: #ffffff !important;
+  color: #0f172a !important;
+  box-shadow: 0 6px 16px -4px rgba(14, 86, 168, 0.12) !important;
+  font-weight: 700 !important;
+}
+
+/* 5. Komponen Glass Card & Surface Universal */
+.card,
+.glass-panel {
+  background: var(--glass-bg) !important;
+  backdrop-filter: blur(24px) saturate(180%) !important;
+  -webkit-backdrop-filter: blur(24px) saturate(180%) !important;
+  border: 1px solid var(--glass-border) !important;
+  border-radius: 22px !important;
+  box-shadow: var(--glass-shadow) !important;
+  color: var(--text-primary) !important;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  overflow: hidden;
+}
+
+.card-header {
+  background: rgba(255, 255, 255, 0.55) !important;
+  backdrop-filter: blur(12px) !important;
+  -webkit-backdrop-filter: blur(12px) !important;
+  border-bottom: 1px solid var(--glass-border-subtle) !important;
+  padding: 18px 24px !important;
+  border-top-left-radius: 22px !important;
+  border-top-right-radius: 22px !important;
+  color: var(--text-primary) !important;
+}
+
+.card-title {
+  color: var(--text-primary) !important;
+  font-weight: 700 !important;
+}
+
+/* 6. Info Box & Stat Metric Cards */
+.info-box {
+  background: var(--glass-bg-strong) !important;
+  backdrop-filter: blur(24px) saturate(180%) !important;
+  -webkit-backdrop-filter: blur(24px) saturate(180%) !important;
+  border: 1px solid var(--glass-border) !important;
+  border-radius: 20px !important;
+  box-shadow: var(--glass-shadow) !important;
+  padding: 18px 20px !important;
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1) !important;
+  position: relative;
+  overflow: hidden;
+}
+
+.info-box:hover {
+  transform: translateY(-4px);
+  background: rgba(255, 255, 255, 0.96) !important;
+  box-shadow: var(--glass-shadow-hover) !important;
+}
+
+.info-box-icon {
+  border-radius: 16px !important;
+  width: 56px !important;
+  height: 56px !important;
+  min-width: 56px !important;
+  box-shadow: 0 8px 18px -4px rgba(15, 23, 42, 0.15) !important;
+}
+
+.info-box-text {
+  color: var(--text-muted) !important;
+  font-size: 11.5px !important;
+  font-weight: 700 !important;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+}
+
+.info-box-number {
+  color: var(--text-primary) !important;
+  font-size: 28px !important;
+  font-weight: 800 !important;
+  letter-spacing: -0.5px;
+  line-height: 1.2 !important;
+}
+
+/* 7. PORTAL LAYANAN MANDIRI WARGA (#appWarga) — Figma Frosted Sky-Blue Glass */
+#appWarga {
+  background: transparent !important;
+  padding: 16px 20px 28px 20px;
+}
+
+#appWarga header {
+  background: rgba(245, 250, 255, 0.86) !important;
+  backdrop-filter: blur(28px) saturate(190%) !important;
+  -webkit-backdrop-filter: blur(28px) saturate(190%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.95) !important;
+  border-radius: 24px !important;
+  margin: 0 auto 20px auto;
+  max-width: 1040px;
+  width: 100%;
+  box-shadow: 0 14px 36px -8px rgba(14, 86, 168, 0.09) !important;
+  padding: 18px 28px !important;
+  color: var(--text-primary) !important;
+}
+
+#appWarga header h1 {
+  color: #0f172a !important;
+  font-weight: 800 !important;
+  letter-spacing: -0.2px;
+  word-break: normal !important;
+  overflow-wrap: break-word !important;
+  white-space: normal !important;
+}
+
+#appWarga header p {
+  color: #475569 !important;
+  word-break: normal !important;
+  overflow-wrap: break-word !important;
+  white-space: normal !important;
+}
+
+#appWarga header span.bg-emerald-400\/20 {
+  background: #e6f9f0 !important;
+  color: #059669 !important;
+  border-color: #6ee7b7 !important;
+}
+
+#appWarga header span.text-blue-200 {
+  color: #64748b !important;
+}
+
+#appWarga header button {
+  background: #ffffff !important;
+  color: #0f172a !important;
+  border: 1px solid rgba(203, 213, 225, 0.8) !important;
+  border-radius: 14px !important;
+  padding: 10px 20px !important;
+  font-weight: 700 !important;
+  box-shadow: 0 6px 16px -4px rgba(14, 86, 168, 0.1) !important;
+  transition: all 0.2s ease;
+}
+
+#appWarga header button i {
+  color: var(--accent-primary) !important;
+}
+
+#appWarga header button:hover {
+  background: var(--accent-primary) !important;
+  color: #ffffff !important;
+  border-color: var(--accent-primary) !important;
+  transform: translateY(-1px);
+  box-shadow: 0 10px 22px -4px rgba(0, 102, 255, 0.28) !important;
+}
+
+#appWarga header button:hover i {
+  color: #ffffff !important;
+}
+
+#appWarga main {
+  max-width: 1040px !important;
+  padding: 0 !important;
+}
+
+#appWarga main > div {
+  background: rgba(244, 249, 255, 0.84) !important;
+  backdrop-filter: blur(32px) saturate(190%) !important;
+  -webkit-backdrop-filter: blur(32px) saturate(190%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.96) !important;
+  border-radius: 26px !important;
+  box-shadow: 0 20px 50px -12px rgba(14, 86, 168, 0.09),
+              0 0 0 1px rgba(255, 255, 255, 0.85) inset !important;
+  color: var(--text-primary) !important;
+}
+
+/* Segmented Tab Bar Portal Warga */
+#appWarga main > div > div:first-child {
+  background: rgba(218, 236, 253, 0.65) !important;
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.85) !important;
+  padding: 8px 12px !important;
+  gap: 8px;
+}
+
+#tabAjukanSurat,
+#tabStatusSurat {
+  border-radius: 16px !important;
+  border: 1px solid transparent !important;
+  padding: 12px 20px !important;
+  transition: all 0.22s cubic-bezier(0.4, 0, 0.2, 1) !important;
+  color: var(--text-muted) !important;
+  font-weight: 700 !important;
+}
+
+#tabAjukanSurat:hover:not(.text-blue-600),
+#tabStatusSurat:hover:not(.text-blue-600) {
+  background: rgba(255, 255, 255, 0.5) !important;
+  color: var(--text-primary) !important;
+}
+
+#tabAjukanSurat.text-blue-600,
+#tabStatusSurat.text-blue-600 {
+  background: #ffffff !important;
+  color: var(--accent-primary) !important;
+  border: 1px solid rgba(226, 232, 240, 0.95) !important;
+  box-shadow: 0 4px 14px -2px rgba(37, 99, 235, 0.12), 0 2px 4px -1px rgba(15, 23, 42, 0.04) !important;
+}
+
+#appWarga footer {
+  background: rgba(255, 255, 255, 0.72) !important;
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.9) !important;
+  border-radius: 20px !important;
+  max-width: 680px;
+  width: 100%;
+  margin: 24px auto 8px auto;
+  color: var(--text-secondary) !important;
+  box-shadow: 0 6px 20px -4px rgba(15, 23, 42, 0.04);
+}
+
+/* 8. LOGIN ADMIN (#appLogin) */
+#appLogin {
+  background: transparent !important;
+  padding: 20px;
+}
+
+#appLogin .bg-white {
+  background: rgba(255, 255, 255, 0.86) !important;
+  backdrop-filter: blur(36px) saturate(190%) !important;
+  -webkit-backdrop-filter: blur(36px) saturate(190%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.96) !important;
+  border-radius: 28px !important;
+  box-shadow: 0 28px 60px -15px rgba(15, 23, 42, 0.12),
+              0 0 0 1px rgba(255, 255, 255, 0.85) inset !important;
+  color: var(--text-primary) !important;
+}
+
+#appLogin .bg-blue-600 {
+  background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 50%, #2563eb 100%) !important;
+}
+
+/* 9. Form Input, Select & Dropdown (Kontras Tinggi & Tajam) */
+.form-control,
+input[type="text"],
+input[type="password"],
+input[type="email"],
+input[type="number"],
+input[type="date"],
+select,
+textarea {
+  border-radius: 12px !important;
+  border: 1.5px solid #cbd5e1 !important;
+  background-color: rgba(255, 255, 255, 0.95) !important;
+  color: var(--text-primary) !important;
+  padding: 9px 14px;
+  font-size: 13.5px !important;
+  font-weight: 500 !important;
+  min-height: 42px;
+  touch-action: manipulation;
+  box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.02) !important;
+  transition: all 0.2s ease !important;
+}
+
+/* Input dengan Ikon di Sebelah Kiri (Mencegah Teks Bertumpuk dengan Ikon) */
+#loginUsername,
+#loginPassword,
+#searchPenduduk,
+#searchArsip,
+#searchLog,
+input.pl-9,
+input.pl-10,
+input.\!pl-10 {
+  padding-left: 2.75rem !important;
+}
+
+#macSidebarSearch,
+input.\!pl-8 {
+  padding-left: 2.25rem !important;
+}
+
+.form-control:disabled,
+input:disabled,
+select:disabled,
+button:disabled {
+  background-color: #f1f5f9 !important;
+  color: #64748b !important;
+  cursor: not-allowed;
+}
+
+.form-control::placeholder,
+input::placeholder,
+textarea::placeholder {
+  color: #94a3b8 !important;
+  font-weight: 400;
+}
+
+.form-control:focus,
+input[type="text"]:focus,
+input[type="password"]:focus,
+input[type="email"]:focus,
+input[type="number"]:focus,
+input[type="date"]:focus,
+select:focus,
+textarea:focus {
+  background-color: #ffffff !important;
+  border-color: var(--accent-primary) !important;
+  box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.15) !important;
+  outline: none !important;
+  color: var(--text-primary) !important;
+}
+
+/* Input Group Rapih (NIK + Tombol Periksa) */
+.input-group {
+  display: flex;
+  align-items: stretch;
+  width: 100%;
+}
+
+.input-group > .form-control {
+  border-top-right-radius: 0 !important;
+  border-bottom-right-radius: 0 !important;
+  flex: 1 1 auto;
+}
+
+.input-group-append > .btn,
+.input-group-append > button {
+  border-top-left-radius: 0 !important;
+  border-bottom-left-radius: 0 !important;
+  border-top-right-radius: 12px !important;
+  border-bottom-right-radius: 12px !important;
+  height: 100%;
+}
+
+/* Custom Dropdown Menu */
+#wargaJenisSuratDropdown,
+#jenisSuratDropdown {
+  background: rgba(255, 255, 255, 0.98) !important;
+  backdrop-filter: blur(24px) !important;
+  border: 1px solid #cbd5e1 !important;
+  border-radius: 16px !important;
+  box-shadow: 0 18px 40px -8px rgba(15, 23, 42, 0.16) !important;
+  color: var(--text-primary) !important;
+}
+
+#wargaJenisSuratList li,
+#jenisSuratList li {
+  color: var(--text-secondary) !important;
+  font-weight: 500;
+  border-bottom: 1px solid #f1f5f9 !important;
+  padding: 10px 12px !important;
+  border-radius: 8px;
+  transition: all 0.15s ease;
+}
+
+#wargaJenisSuratList li:hover,
+#jenisSuratList li:hover {
+  background: #eff6ff !important;
+  color: var(--accent-primary) !important;
+  font-weight: 600;
+}
+
+/* 10. Tombol Modern & Interaktif */
+.btn,
+button {
+  font-family: var(--font-main);
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  touch-action: manipulation;
+}
+
+.btn-primary,
+button.bg-blue-600,
+#wargaSubmitArea button {
+  background: linear-gradient(135deg, var(--accent-primary) 0%, var(--accent-hover) 100%) !important;
+  border: 1px solid var(--accent-hover) !important;
+  color: #ffffff !important;
+  border-radius: 12px !important;
+  font-weight: 600 !important;
+  box-shadow: 0 6px 16px -3px rgba(var(--accent-rgb), 0.32) !important;
+}
+
+.btn-primary:hover:not(:disabled),
+button.bg-blue-600:hover:not(:disabled),
+#wargaSubmitArea button:hover:not(:disabled) {
+  background: linear-gradient(135deg, var(--accent-hover) 0%, var(--accent-primary) 100%) !important;
+  transform: translateY(-1px);
+  box-shadow: 0 10px 22px -4px rgba(var(--accent-rgb), 0.42) !important;
+}
+
+/* 11. Tabel Data Modern, Rata & Mudah Dibaca */
+.table-responsive {
+  width: 100% !important;
+  overflow-x: auto !important;
+  -webkit-overflow-scrolling: touch !important;
+}
+
+.table {
+  width: 100% !important;
+  color: var(--text-primary) !important;
+  margin-bottom: 0 !important;
+  border-collapse: separate !important;
+  border-spacing: 0 !important;
+}
+
+.table thead th {
+  background: transparent !important;
+  border-bottom: 1px solid rgba(203, 213, 225, 0.65) !important;
+  border-top: none !important;
+  color: #64748b !important;
+  font-weight: 600 !important;
+  font-size: 11px !important;
+  text-transform: none;
+  letter-spacing: 0.2px;
+  padding: 14px 16px !important;
+  white-space: nowrap !important;
+  word-break: normal !important;
+  vertical-align: middle !important;
+}
+
+.table tbody td {
+  border-top: 1px solid rgba(214, 228, 245, 0.65) !important;
+  color: var(--text-primary) !important;
+  padding: 14px 16px !important;
+  vertical-align: middle !important;
+  font-size: 12.5px;
+  white-space: nowrap !important;
+  word-break: normal !important;
+}
+
+/* Izinkan kolom atribut tambahan / detail log yang panjang untuk pindah baris per kata (bukan per huruf) */
+.table tbody td.wrap-text {
+  white-space: normal !important;
+  word-break: normal !important;
+  overflow-wrap: break-word !important;
+  min-width: 160px;
+  max-width: 300px;
+}
+
+/* Tabel Fit-to-Screen (Tanpa Geser Kanan-Kiri / No Horizontal Scroll) */
+.table-fit {
+  width: 100% !important;
+  max-width: 100% !important;
+  table-layout: auto !important;
+}
+
+.table-fit thead th {
+  padding: 12px 12px !important;
+  font-size: 10.5px !important;
+  white-space: nowrap !important;
+}
+
+.table-fit tbody td {
+  padding: 12px 12px !important;
+  white-space: normal !important;
+  word-break: normal !important;
+  overflow-wrap: break-word !important;
+  vertical-align: middle !important;
+}
+
+.table-fit tbody td.nowrap-cell {
+  white-space: nowrap !important;
+}
+
+/* Pastikan seluruh tombol, link, dan badge di dalam tabel selalu 1 baris utuh */
+.table tbody td button,
+.table tbody td a,
+.table tbody td span,
+.btn,
+button {
+  white-space: nowrap !important;
+  word-break: keep-all !important;
+  overflow-wrap: normal !important;
+  flex-shrink: 0;
+}
+
+.table tbody tr {
+  transition: background-color 0.15s ease;
+}
+
+.table tbody tr:nth-of-type(even) {
+  background-color: rgba(248, 250, 252, 0.5) !important;
+}
+
+.table tbody tr:hover {
+  background-color: rgba(239, 246, 255, 0.85) !important;
+}
+
+/* 12. Tabs Pengaturan (#pengaturanTabs) */
+#pengaturanTabs {
+  display: flex;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  padding: 10px 16px !important;
+  gap: 8px !important;
+  background: rgba(241, 245, 249, 0.65);
+  border-bottom: 1px solid rgba(226, 232, 240, 0.9);
+}
+
+#pengaturanTabs::-webkit-scrollbar {
+  display: none;
+}
+
+#pengaturanTabs .nav-item {
+  flex-shrink: 0;
+}
+
+#pengaturanTabs .nav-link {
+  border-radius: 12px !important;
+  padding: 9px 16px !important;
+  border: 1px solid transparent !important;
+  font-weight: 700 !important;
+  font-size: 11.5px !important;
+  white-space: nowrap;
+  transition: all 0.2s ease;
+}
+
+#pengaturanTabs .nav-link.active {
+  background: #ffffff !important;
+  color: var(--accent-primary) !important;
+  border-color: rgba(203, 213, 225, 0.8) !important;
+  box-shadow: 0 3px 10px rgba(37, 99, 235, 0.1) !important;
+}
+
+/* 13. Modals & SweetAlert2 Glass Dialogs */
+.modal-content {
+  background: rgba(255, 255, 255, 0.96) !important;
+  backdrop-filter: blur(30px) saturate(190%) !important;
+  -webkit-backdrop-filter: blur(30px) saturate(190%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.98) !important;
+  border-radius: 24px !important;
+  box-shadow: 0 28px 65px -15px rgba(15, 23, 42, 0.25) !important;
+  color: var(--text-primary) !important;
+}
+
+.modal-header {
+  border-bottom: 1px solid rgba(226, 232, 240, 0.8) !important;
+  padding: 16px 24px !important;
+}
+
+.modal-footer {
+  border-top: 1px solid rgba(226, 232, 240, 0.8) !important;
+  padding: 14px 24px !important;
+}
+
+.swal2-popup {
+  background: rgba(255, 255, 255, 0.96) !important;
+  backdrop-filter: blur(28px) saturate(180%) !important;
+  -webkit-backdrop-filter: blur(28px) saturate(180%) !important;
+  border: 1px solid rgba(226, 232, 240, 0.9) !important;
+  border-radius: 24px !important;
+  box-shadow: 0 25px 55px -12px rgba(15, 23, 42, 0.2) !important;
+  color: var(--text-primary) !important;
+  font-family: var(--font-main) !important;
+}
+
+/* 14. Footer & Floating Chat Widget */
+.main-footer {
+  background: rgba(255, 255, 255, 0.72) !important;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-top: 1px solid rgba(226, 232, 240, 0.85) !important;
+  color: var(--text-muted) !important;
+}
+
+#adminChatWidget {
+  background: rgba(255, 255, 255, 0.94) !important;
+  backdrop-filter: blur(28px) !important;
+  border: 1px solid rgba(226, 232, 240, 0.95) !important;
+  border-radius: 22px !important;
+  box-shadow: 0 24px 50px -10px rgba(15, 23, 42, 0.22) !important;
+}
+
+/* 15. Custom Scrollbar Halus */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(241, 245, 249, 0.6);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.55);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(100, 116, 139, 0.8);
+}
+
+/* 16. Animasi Transisi Halus & Efek Balik 3D Berarah (3D Directional Page-Flip) */
+.fade-in {
+  animation: crystalFadeIn 0.34s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes crystalFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Efek Balik Maju (Contoh: Dashboard -> Penduduk / Menu Atas ke Menu Bawah) */
+@keyframes pageFlip3DNext {
+  0% {
+    opacity: 0;
+    transform: perspective(1400px) rotateY(-18deg) rotateX(2.5deg) translateX(28px) scale(0.96);
+    filter: brightness(1.06);
+  }
+  55% {
+    opacity: 1;
+    transform: perspective(1400px) rotateY(2.5deg) rotateX(-0.5deg) translateX(-3px) scale(1.003);
+    filter: brightness(1);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+}
+
+/* Efek Balik Mundur / Reverse Flip (Contoh: Penduduk -> Dashboard / Menu Bawah Kembali ke Atas) */
+@keyframes pageFlip3DPrev {
+  0% {
+    opacity: 0;
+    transform: perspective(1400px) rotateY(18deg) rotateX(2.5deg) translateX(-28px) scale(0.96);
+    filter: brightness(1.06);
+  }
+  55% {
+    opacity: 1;
+    transform: perspective(1400px) rotateY(-2.5deg) rotateX(-0.5deg) translateX(3px) scale(1.003);
+    filter: brightness(1);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+}
+
+.page-flip-next,
+#content.page-flip-next > .fade-in,
+#content.page-flip-next > div:first-child {
+  transform-origin: left center;
+  backface-visibility: hidden;
+  will-change: transform, opacity;
+  animation: pageFlip3DNext 0.48s cubic-bezier(0.22, 1, 0.36, 1) both !important;
+}
+
+.page-flip-prev,
+#content.page-flip-prev > .fade-in,
+#content.page-flip-prev > div:first-child {
+  transform-origin: right center;
+  backface-visibility: hidden;
+  will-change: transform, opacity;
+  animation: pageFlip3DPrev 0.48s cubic-bezier(0.22, 1, 0.36, 1) both !important;
+}
+
+/* ============================================================================
+   17. RESPONSIVE ENGINE (PC, LAPTOP, TABLET, SMARTPHONE)
+   Menjamin tata letak tulisan tetap stabil, proporsional & tidak berantakan
+   ============================================================================ */
+
+/* Layar Desktop Besar (>= 1280px) */
+@media (min-width: 1280px) {
+  .content-wrapper {
+    padding: 28px 36px 40px 36px !important;
+  }
+}
+
+/* Layar Tablet & Smartphone (<= 991px) */
+@media (max-width: 991px) {
+  .content-wrapper {
+    padding: 16px 14px 70px 14px !important;
+  }
+
+  .info-box {
+    padding: 14px 16px !important;
+    margin-bottom: 12px !important;
+  }
+
+  .info-box-icon {
+    width: 48px !important;
+    height: 48px !important;
+    min-width: 48px !important;
+    border-radius: 14px !important;
+  }
+
+  .info-box-number {
+    font-size: 22px !important;
+  }
+}
+
+/* Layar Smartphone (<= 640px) */
+@media (max-width: 640px) {
+  #appWarga {
+    padding: 8px 8px 16px 8px !important;
+    justify-content: flex-start !important;
+  }
+
+  #appWarga header {
+    padding: 12px 14px !important;
+    border-radius: 18px !important;
+    margin-bottom: 10px !important;
+  }
+
+  #appWarga header h1 {
+    font-size: 13.5px !important;
+    line-height: 1.3 !important;
+  }
+
+  #appWarga header p {
+    font-size: 10.5px !important;
+  }
+
+  #appWarga main {
+    flex-grow: 0 !important;
+  }
+
+  #appWarga main > div {
+    border-radius: 20px !important;
+  }
+
+  #appWarga main > div > div:first-child {
+    padding: 6px !important;
+    gap: 6px !important;
+  }
+
+  #tabAjukanSurat,
+  #tabStatusSurat {
+    padding: 10px 8px !important;
+    font-size: 12px !important;
+    border-radius: 12px !important;
+  }
+
+  #appWarga footer {
+    margin-top: 14px !important;
+    padding: 10px 12px !important;
+    font-size: 11px !important;
+    border-radius: 14px !important;
+  }
+
+  .card {
+    border-radius: 18px !important;
+  }
+
+  .card-header {
+    padding: 14px 16px !important;
+  }
+
+  .card-body {
+    padding: 14px !important;
+  }
+
+  .table thead th,
+  .table tbody td {
+    padding: 11px 12px !important;
+  }
+
+  .modal-dialog {
+    margin: 10px auto !important;
+    max-width: calc(100% - 20px) !important;
+  }
+
+  .modal-body {
+    padding: 16px !important;
+    max-height: 75vh;
+    overflow-y: auto;
+  }
+
+  .modal-footer {
+    padding: 12px 16px !important;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .modal-footer button {
+    flex: 1 1 auto;
+  }
+
+  #wargaSubmitArea button {
+    width: 100% !important;
+    justify-content: center;
+    min-height: 48px;
+  }
+
+  #adminChatWidget {
+    width: calc(100% - 24px) !important;
+    right: 12px !important;
+    bottom: 76px !important;
+    height: 400px !important;
+  }
+
+  #adminChatToggleBtn {
+    right: 14px !important;
+    bottom: 24px !important;
+    width: 48px !important;
+    height: 48px !important;
+  }
+
+  /* ============================================================================
+     OPTIMASI KHUSUS PANEL ADMIN (#mainApp) & LOGIN (#appLogin) DI SMARTPHONE
+     ============================================================================ */
+
+  /* 1. Layar Login Admin Lebih Rapi & Proporsional di HP */
+  #appLogin {
+    padding: 12px !important;
+  }
+
+  #appLogin .bg-blue-600 {
+    padding: 20px 16px !important;
+  }
+
+  #appLogin .bg-blue-600 h2 {
+    font-size: 18px !important;
+  }
+
+  #appLogin #loginFirstSetupQrBox img {
+    width: 136px !important;
+    height: 136px !important;
+  }
+
+  /* 2. Top Navbar & Ruang Konten Admin */
+  #mainApp .main-header.navbar {
+    min-height: 54px !important;
+    padding: 0.35rem 0.75rem !important;
+  }
+
+  #mainApp .content-wrapper {
+    padding: 10px 8px 80px 8px !important;
+  }
+
+  #mainApp .content-wrapper .container-fluid {
+    padding-left: 2px !important;
+    padding-right: 2px !important;
+  }
+
+  /* 3. Card Header & Toolbar Pencarian/Filter Admin di Smartphone */
+  #mainApp .card-header {
+    padding: 12px 14px !important;
+  }
+
+  #mainApp .card-body {
+    padding: 12px !important;
+  }
+
+  #mainApp .card-body.p-0 {
+    padding: 0 !important;
+  }
+
+  /* 4. KONSEP 5: MODE TABEL "MOBILE SMART CARD" DI SMARTPHONE (<= 640px)
+     Di layar PC/Laptop tetap tabel horizontal penuh; di Smartphone setiap baris
+     data warga/surat otomatis berubah menjadi Kartu Vertikal (Smart Card) yang
+     100% bebas geser kanan-kiri (Zero Horizontal Scroll) */
+  #mainApp .table-fit,
+  #mainApp .table-fit tbody {
+    display: block !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    overflow-x: hidden !important;
+  }
+
+  #mainApp .table-fit thead {
+    display: none !important;
+  }
+
+  #mainApp .table-fit tbody {
+    padding: 10px !important;
+  }
+
+  #mainApp .table-fit tbody tr {
+    display: block !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    background: #ffffff !important;
+    border: 1px solid #e2e8f0 !important;
+    border-radius: 16px !important;
+    margin-bottom: 12px !important;
+    padding: 12px 14px !important;
+    box-shadow: 0 4px 14px -3px rgba(15, 23, 42, 0.06) !important;
+    position: relative;
+    overflow: hidden !important;
+  }
+
+  #mainApp .table-fit tbody tr:last-child {
+    margin-bottom: 2px !important;
+  }
+
+  /* Susun setiap atribut secara vertikal (Label di atas, Isi penuh di bawahnya) agar tidak pernah berdesakan ke samping */
+  #mainApp .table-fit tbody td {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    justify-content: flex-start !important;
+    gap: 4px !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    padding: 8px 0 !important;
+    border-top: 1px dashed #e2e8f0 !important;
+    border-bottom: none !important;
+    font-size: 12px !important;
+    line-height: 1.45 !important;
+    text-align: left !important;
+    white-space: normal !important;
+    overflow-wrap: break-word !important;
+    word-break: break-word !important;
+  }
+
+  /* Izinkan seluruh teks span/badge panjang di dalam kartu membungkus rapi ke baris bawah */
+  #mainApp .table-fit tbody td span {
+    white-space: normal !important;
+    word-break: normal !important;
+    overflow-wrap: break-word !important;
+  }
+
+  /* Sembunyikan kolom "No" (kolom pertama) pada Smart Card kecuali jika itu baris Loading/Kosong (colspan) */
+  #mainApp .table-fit tbody td:first-child:not([colspan]) {
+    display: none !important;
+  }
+
+  #mainApp .table-fit tbody td[colspan] {
+    display: block !important;
+    text-align: center !important;
+    border-top: none !important;
+    padding: 18px 8px !important;
+  }
+
+  /* Baris utama kartu (Nama/NIK Pemohon di bagian paling atas kartu) */
+  #mainApp .table-fit tbody td:nth-child(2) {
+    border-top: none !important;
+    padding-top: 0 !important;
+    padding-bottom: 9px !important;
+    margin-bottom: 2px !important;
+    border-bottom: 1px solid #f1f5f9 !important;
+  }
+
+  /* Label Kolom Otomatis di Atas Isi (dari atribut data-label) */
+  #mainApp .table-fit tbody td[data-label]:not(:nth-child(2)):not(:last-child)::before {
+    content: attr(data-label);
+    font-size: 9.5px !important;
+    font-weight: 800 !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.5px !important;
+    color: #64748b !important;
+    text-align: left !important;
+    display: block !important;
+    width: 100% !important;
+  }
+
+  #mainApp .table-fit tbody td > div {
+    width: 100% !important;
+    max-width: 100% !important;
+    text-align: left !important;
+  }
+
+  /* Baris Aksi di Bagian Paling Bawah Smart Card: Tombol Berjejer Rapi (2 Kolom / Full Width) */
+  #mainApp .table-fit tbody td:last-child:not([colspan]) {
+    border-top: 1px solid #f1f5f9 !important;
+    padding-top: 10px !important;
+    padding-bottom: 2px !important;
+    margin-top: 2px !important;
+    align-items: stretch !important;
+  }
+
+  #mainApp .table-fit tbody td:last-child > div.inline-flex {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: wrap !important;
+    width: 100% !important;
+    justify-content: stretch !important;
+    gap: 6px !important;
+  }
+
+  #mainApp .table-fit tbody td:last-child > a,
+  #mainApp .table-fit tbody td:last-child > button,
+  #mainApp .table-fit tbody td:last-child > div.inline-flex > button,
+  #mainApp .table-fit tbody td:last-child > div.inline-flex > a,
+  #mainApp .table-fit tbody td:last-child > div.inline-flex > span {
+    flex: 1 1 calc(50% - 6px) !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    text-align: center !important;
+    gap: 6px !important;
+    min-height: 38px !important;
+    padding: 8px 12px !important;
+    font-size: 11.5px !important;
+    border-radius: 10px !important;
+    white-space: nowrap !important;
+  }
+
+  /* 5. Paginasi Tabel Admin Responsif & Mudah Diketuk di HP */
+  #mainApp [id^="pagination"] {
+    padding: 12px 14px !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    text-align: center !important;
+    gap: 8px !important;
+  }
+
+  #mainApp [id^="pagination"] > div {
+    justify-content: center !important;
+    width: 100% !important;
+  }
+
+  /* 6. Studio Buat Surat Baru & Live Preview A4 di Smartphone */
+  #mainApp #live_preview_paper {
+    border-radius: 12px !important;
+  }
+
+  #mainApp #preview_iframe {
+    height: 540px !important;
+  }
+
+  /* 7. Simulator HP Pejabat (TTE) agar Pas di Layar Smartphone Asli */
+  #simulasiHpModal .w-\[350px\] {
+    width: calc(100vw - 24px) !important;
+    max-width: 340px !important;
+    height: 82vh !important;
+    max-height: 640px !important;
+    border-width: 8px !important;
+    border-radius: 36px !important;
+  }
+
+  /* 8. Footer Admin Rapi di Smartphone */
+  #mainApp .main-footer {
+    padding: 10px 12px !important;
+    text-align: center !important;
+    font-size: 11px !important;
+  }
+}
+
+/* ============================================================================
+   13. MICRO-INTERACTIONS & VISUAL COMFORT ANIMATION SUITE (FITUR ANIMASI 1-6)
+   ============================================================================ */
+
+/* 5. Ambient Aurora Floating Background (Gerakan Cahaya Sangat Lembut 18 Detik) */
+@keyframes ambientAuroraFlow {
+  0% {
+    background-position: 0% 0%, 100% 0%, 50% 100%, 0% 0%;
+  }
+  50% {
+    background-position: 15% 10%, 85% 15%, 45% 90%, 0% 0%;
+  }
+  100% {
+    background-position: 0% 0%, 100% 0%, 50% 100%, 0% 0%;
+  }
+}
+
+body,
+.wrapper,
+.content-wrapper {
+  background-size: 130% 130%, 130% 130%, 130% 130%, 100% 100% !important;
+  animation: ambientAuroraFlow 18s ease-in-out infinite;
+}
+
+/* 1. Staggered Cascade pada Baris Tabel & Kartu Dashboard */
+@keyframes rowCascadeIn {
+  0% {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.table tbody tr {
+  animation: rowCascadeIn 0.32s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.table tbody tr:nth-child(1)  { animation-delay: 0.02s; }
+.table tbody tr:nth-child(2)  { animation-delay: 0.05s; }
+.table tbody tr:nth-child(3)  { animation-delay: 0.08s; }
+.table tbody tr:nth-child(4)  { animation-delay: 0.11s; }
+.table tbody tr:nth-child(5)  { animation-delay: 0.14s; }
+.table tbody tr:nth-child(6)  { animation-delay: 0.17s; }
+.table tbody tr:nth-child(7)  { animation-delay: 0.20s; }
+.table tbody tr:nth-child(8)  { animation-delay: 0.23s; }
+.table tbody tr:nth-child(9)  { animation-delay: 0.26s; }
+.table tbody tr:nth-child(10) { animation-delay: 0.29s; }
+
+/* Staggered Cascade untuk Kartu Metrik Dashboard & Rekap */
+.row > [class*="col-"]:nth-child(1) .info-box { animation: rowCascadeIn 0.38s cubic-bezier(0.22, 1, 0.36, 1) 0.03s both; }
+.row > [class*="col-"]:nth-child(2) .info-box { animation: rowCascadeIn 0.38s cubic-bezier(0.22, 1, 0.36, 1) 0.09s both; }
+.row > [class*="col-"]:nth-child(3) .info-box { animation: rowCascadeIn 0.38s cubic-bezier(0.22, 1, 0.36, 1) 0.15s both; }
+.row > [class*="col-"]:nth-child(4) .info-box { animation: rowCascadeIn 0.38s cubic-bezier(0.22, 1, 0.36, 1) 0.21s both; }
+
+/* 3. Glass Shimmer & Floating Hover pada Kartu & Tombol */
+.info-box {
+  position: relative;
+  overflow: hidden;
+}
+
+.info-box::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -120%;
+  width: 65%;
+  height: 100%;
+  background: linear-gradient(
+    110deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.55) 50%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  transform: skewX(-20deg);
+  transition: left 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.info-box:hover::after {
+  left: 140%;
+}
+
+.info-box:hover .info-box-icon {
+  transform: scale(1.07) rotate(-3deg);
+  transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.info-box-icon {
+  transition: transform 0.28s ease;
+}
+
+/* Efek Membal Halus (Spring Micro-Interaction) pada Tombol */
+button,
+.btn,
+a[class*="rounded-lg"],
+a[class*="rounded-xl"] {
+  transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1),
+              box-shadow 0.2s ease,
+              background-color 0.2s ease,
+              color 0.2s ease,
+              border-color 0.2s ease !important;
+}
+
+button:hover:not(:disabled),
+.btn:hover:not(:disabled) {
+  transform: translateY(-1.5px);
+}
+
+button:active:not(:disabled),
+.btn:active:not(:disabled) {
+  transform: translateY(0px) scale(0.97) !important;
+}
+
+/* Animasi Progress Bar Mengalir Halus */
+@keyframes progressGrowIn {
+  0% {
+    transform: scaleX(0);
+  }
+  100% {
+    transform: scaleX(1);
+  }
+}
+
+#dashUsiaContainer .rounded-full > div,
+#dashTopSuratContainer .rounded-full > div {
+  transform-origin: left center;
+  animation: progressGrowIn 0.85s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* 4. Skeleton Shimmer Loader untuk Tabel & Kartu saat Memuat Data */
+@keyframes skeletonWave {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.skeleton-shimmer {
+  background: linear-gradient(
+    90deg,
+    rgba(226, 232, 240, 0.55) 25%,
+    rgba(241, 245, 249, 0.95) 50%,
+    rgba(226, 232, 240, 0.55) 75%
+  );
+  background-size: 200% 100%;
+  animation: skeletonWave 1.4s ease-in-out infinite;
+  border-radius: 8px;
+}
+
+/* 6. Celebratory Confetti Particle Animation */
+@keyframes confettiFall {
+  0% {
+    opacity: 1;
+    transform: translate3d(0, -20px, 0) rotate(0deg) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--tx, 40px), 260px, 0) rotate(var(--rot, 360deg)) scale(0.6);
+  }
+}
+
+.agy-confetti-piece {
+  position: fixed;
+  width: 9px;
+  height: 14px;
+  border-radius: 3px;
+  z-index: 10050;
+  pointer-events: none;
+  animation: confettiFall 1.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* ============================================================================
+   18. ANDROID APK / PWA STANDALONE MODE & MOBILE BOTTOM NAVIGATION BAR
+   ============================================================================ */
+
+/* Sembunyikan Bottom Nav di layar PC/Laptop (> 991px) */
+.admin-mobile-bottom-nav {
+  display: none;
+}
+
+/* Tampilkan Bottom Nav ala Aplikasi Android Native di Layar Smartphone & Tablet (<= 991px) */
+@media (max-width: 991px) {
+  .admin-mobile-bottom-nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: calc(64px + env(safe-area-inset-bottom, 0px));
+    padding: 6px 8px calc(6px + env(safe-area-inset-bottom, 0px)) 8px;
+    background: rgba(255, 255, 255, 0.94) !important;
+    backdrop-filter: blur(28px) saturate(190%) !important;
+    -webkit-backdrop-filter: blur(28px) saturate(190%) !important;
+    border-top: 1px solid rgba(203, 213, 225, 0.85) !important;
+    box-shadow: 0 -8px 26px -6px rgba(15, 23, 42, 0.1) !important;
+    display: grid !important;
+    grid-template-columns: repeat(5, 1fr);
+    align-items: center;
+    z-index: 1045;
+  }
+
+  .admin-mobile-bottom-nav .bnav-item {
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 3px !important;
+    padding: 4px 2px !important;
+    color: #64748b !important;
+    font-size: 10px !important;
+    font-weight: 700 !important;
+    border-radius: 12px !important;
+    position: relative;
+    min-width: 0;
+  }
+
+  .admin-mobile-bottom-nav .bnav-item i {
+    font-size: 16px !important;
+    line-height: 1 !important;
+    transition: transform 0.2s ease, color 0.2s ease;
+  }
+
+  .admin-mobile-bottom-nav .bnav-item span {
+    line-height: 1.1 !important;
+    letter-spacing: -0.1px;
+    white-space: nowrap !important;
+  }
+
+  .admin-mobile-bottom-nav .bnav-item.active {
+    color: #2563eb !important;
+  }
+
+  .admin-mobile-bottom-nav .bnav-item.active i {
+    color: #2563eb !important;
+    transform: translateY(-1px) scale(1.08);
+  }
+
+  /* Tombol Tengah Menonjol (FAB Buat Surat Baru) */
+  .admin-mobile-bottom-nav .bnav-center-fab {
+    margin-top: -20px !important;
+  }
+
+  .admin-mobile-bottom-nav .bnav-fab-circle {
+    width: 44px !important;
+    height: 44px !important;
+    border-radius: 16px !important;
+    background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%) !important;
+    color: #ffffff !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    box-shadow: 0 8px 18px -3px rgba(37, 99, 235, 0.45), 0 0 0 4px rgba(255, 255, 255, 0.95) !important;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .admin-mobile-bottom-nav .bnav-center-fab i {
+    color: #ffffff !important;
+    font-size: 17px !important;
+  }
+
+  .admin-mobile-bottom-nav .bnav-center-fab.active .bnav-fab-circle {
+    background: linear-gradient(135deg, #059669 0%, #047857 100%) !important;
+    box-shadow: 0 8px 18px -3px rgba(5, 150, 105, 0.45), 0 0 0 4px rgba(255, 255, 255, 0.95) !important;
+  }
+
+  /* Badge Notifikasi Antrean di Bottom Nav */
+  .admin-mobile-bottom-nav .bnav-badge {
+    position: absolute;
+    top: 0px;
+    right: calc(50% - 20px);
+    background: #ef4444;
+    color: #ffffff;
+    font-size: 9px !important;
+    font-weight: 800 !important;
+    padding: 1px 5px;
+    border-radius: 9999px;
+    border: 1.5px solid #ffffff;
+    line-height: 1.2;
+  }
+
+  /* Beri jarak bawah ekstra pada konten & geser tombol Chat ke atas Bottom Bar */
+  #mainApp .content-wrapper {
+    padding-bottom: 92px !important;
+  }
+
+  #mainApp .main-footer {
+    margin-bottom: 64px !important;
+  }
+
+  #adminChatToggleBtn {
+    bottom: 78px !important;
+    right: 14px !important;
+  }
+
+  #adminChatWidget {
+    bottom: 78px !important;
+  }
+}
+
+/* Penyesuaian khusus saat berjalan sebagai Aplikasi Android Standalone / TWA APK */
+@media all and (display-mode: standalone) {
+  body {
+    overscroll-behavior-y: none;
+    -webkit-user-select: none;
+    user-select: none;
+  }
+
+  input, textarea, code, pre, .table tbody td {
+    -webkit-user-select: text;
+    user-select: text;
+  }
+}
+
+/* Respect Reduced Motion Preference */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
